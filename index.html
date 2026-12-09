@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instant Loans | Loan Application</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7f8;
+    color: #263238;
+}
+
+header {
+    background: #087b50;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 25px;
+}
+
+nav {
+    background: #056541;
+    padding: 13px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: bold;
+}
+
+.hero {
+    background: #087b50;
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.hero h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.container {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+.card h2 {
+    color: #087b50;
+    text-align: center;
+}
+
+label {
+    display: block;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+.amount {
+    color: #087b50;
+    font-size: 25px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.result {
+    background: #e8f5ee;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.result strong {
+    display: block;
+    font-size: 28px;
+    color: #087b50;
+    margin-top: 8px;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 7px;
+    background: #087b50;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #056541;
+}
+
+.notice {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #073f30;
+    color: white;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>INSTANT LOANS</h1>
+    <p>Simple and convenient loan applications</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#calculator">Loan Calculator</a>
+    <a href="#about">About Us</a>
+</nav>
+
+<section class="hero" id="home">
+    <h2>Get Started With Your Loan Application</h2>
+    <p>Explore available loan amounts and repayment estimates.</p>
+</section>
+
+<div class="container" id="calculator">
+
+<div class="card">
+
+<h2>Loan Calculator</h2>
+
+<p style="text-align:center">
+Choose your preferred loan amount and repayment period.
+</p>
+
+<label>Loan Amount</label>
+
+<div class="amount" id="amountDisplay">$1,000</div>
+
+<input
+type="range"
+id="amount"
+min="100"
+max="5000"
+step="100"
+value="1000"
+>
+
+<label>Loan Term</label>
+
+<select id="term">
+<option value="6">6 Months</option>
+<option value="12">12 Months</option>
+<option value="18">18 Months</option>
+<option value="24">24 Months</option>
+<option value="36">36 Months</option>
+<option value="48">48 Months</option>
+<option value="60">60 Months</option>
+</select>
+
+<div class="result">
+Estimated Monthly Repayment
+<strong id="monthly">$0.00</strong>
+<p id="total"></p>
+</div>
+
+<p class="notice">
+Illustrative calculator using a 5% annual interest assumption.
+Actual rates, fees and eligibility must be disclosed before
+an applicant accepts a loan offer.
+</p>
+
+<button onclick="applyNow()">Apply Now</button>
+
+</div>
+
+<div class="card" id="about" style="margin-top:25px">
+<h2>About Our Services</h2>
+<p>
+We provide an independent loan application service.
+Applications are subject to eligibility checks and approval.
+</p>
+<p class="notice">
+This is an independent service and is not affiliated with,
+endorsed by, or operated by EcoCash or its parent company.
+</p>
+</div>
+
+</div>
+
+<footer>
+    <p>Independent Loan Application Service</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+
+const amount = document.getElementById("amount");
+const term = document.getElementById("term");
+
+function calculate() {
+
+    const principal = Number(amount.value);
+    const months = Number(term.value);
+    const annualRate = 0.05;
+    const monthlyRate = annualRate / 12;
+
+    const payment = principal * monthlyRate /
+    (1 - Math.pow(1 + monthlyRate, -months));
+
+    document.getElementById("amountDisplay").textContent =
+    "$" + principal.toLocaleString("en-US");
+
+    document.getElementById("monthly").textContent =
+    "$" + payment.toFixed(2);
+
+    document.getElementById("total").textContent =
+    "Estimated total repayment: $" +
+    (payment * months).toFixed(2);
+}
+
+amount.addEventListener("input", calculate);
+term.addEventListener("change", calculate);
+
+function applyNow() {
+    window.location.href = "application.html";
+}
+
+calculate();
+
+</script>
+
+</body>
+</html>
