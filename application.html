@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Application - Step 1</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f7f3;
+    margin: 0;
+    padding: 20px;
+}
+.container {
+    max-width: 450px;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ccc;
+}
+h2 { color: #087b39; text-align: center; }
+.step { text-align: center; color: #666; }
+label { display: block; margin-top: 16px; font-weight: bold; }
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    background: #07853d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+}
+.notice {
+    font-size: 12px;
+    color: #666;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h2>Loan Application</h2>
+<p class="step">Step 1 of 3 – Personal Information</p>
+
+<form action="details.html" method="get">
+
+<label>Full Name</label>
+<input type="text" name="fullname" required>
+
+<label>Phone Number</label>
+<input type="tel" name="phone" required>
+
+<label>Email Address</label>
+<input type="email" name="email" required>
+
+<label>Loan Amount (USD)</label>
+<select name="amount" required>
+<option value="">Select loan amount</option>
+<option>$100</option>
+<option>$200</option>
+<option>$300</option>
+<option>$500</option>
+<option>$1,000</option>
+<option>$2,000</option>
+<option>$3,000</option>
+<option>$5,000</option>
+</select>
+
+<label>Repayment Period</label>
+<select name="term" required>
+<option value="">Select repayment period</option>
+<option>6 months</option>
+<option>12 months</option>
+<option>18 months</option>
+<option>24 months</option>
+<option>36 months</option>
+<option>48 months</option>
+<option>60 months</option>
+</select>
+
+<button type="submit">Continue to Step 2</button>
+
+<p class="notice">
+This is an independent loan application service, not affiliated with or operated by EcoCash. Submitting an application does not guarantee loan approval. Your information should be handled securely.
+</p>
+
+</form>
+</div>
+</body>
+</html>
