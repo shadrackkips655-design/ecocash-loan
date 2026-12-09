@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Details - Step 2</title>
+<style>
+body{font-family:Arial;background:#f2f7f3;margin:0;padding:20px}
+.container{max-width:450px;margin:30px auto;background:white;padding:25px;border-radius:12px;box-shadow:0 3px 12px #ccc}
+h2{color:#087b39;text-align:center}
+.step{text-align:center;color:#666}
+label{display:block;margin-top:16px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;margin-top:7px;box-sizing:border-box;border:1px solid #ccc;border-radius:6px}
+button{width:100%;padding:14px;margin-top:22px;background:#07853d;color:white;border:0;border-radius:6px;font-size:16px}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Loan Application</h2>
+<p class="step">Step 2 of 3 – Loan Details</p>
+
+<form id="loanForm" action="review.html" method="get">
+
+<label>Employment Status</label>
+<select name="employment" required>
+<option value="">Select status</option>
+<option>Employed</option>
+<option>Self-employed</option>
+<option>Business owner</option>
+<option>Unemployed</option>
+</select>
+
+<label>Monthly Income (USD)</label>
+<input type="number" name="income" min="0" step="0.01" required>
+
+<label>Loan Purpose</label>
+<select name="purpose" required>
+<option value="">Select purpose</option>
+<option>Business</option>
+<option>Education</option>
+<option>Medical expenses</option>
+<option>Personal expenses</option>
+<option>Other</option>
+</select>
+
+<label>Additional Information (Optional)</label>
+<textarea name="additional" rows="3"></textarea>
+
+<button type="submit">Continue to Step 3</button>
+</form>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const form = document.getElementById("loanForm");
+
+for (const [key, value] of params.entries()) {
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.name = key;
+    input.value = value;
+    form.appendChild(input);
+}
+</script>
+</body>
+</html>
